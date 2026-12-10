@@ -1,0 +1,272 @@
+[
+  {
+    "id": "awesome-llm-apps",
+    "name": "awesome-llm-apps",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "Repository with AI agents, RAG apps, MCP integrations, coding agent plugins, and reusable skills in agent_skills/."
+  },
+  {
+    "id": "github-mcp-agent",
+    "name": "github-mcp-agent",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "MCP agent for exploring and analyzing GitHub repositories, workflows, and code."
+  },
+  {
+    "id": "agentic-rag-with-reasoning",
+    "name": "agentic-rag-with-reasoning",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "Agentic RAG pipeline with reasoning steps for document retrieval and data search."
+  },
+  {
+    "id": "release-radar-agent",
+    "name": "release-radar-agent",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "Monitors dependency releases and reports breaking, deprecated, security, and major-version changes."
+  },
+  {
+    "id": "toonify-token-optimization",
+    "name": "toonify-token-optimization",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "Data format optimization to reduce token usage in LLM calls."
+  },
+  {
+    "id": "dependency-doctor",
+    "name": "dependency-doctor",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/dependency-doctor",
+    "category": "Backend",
+    "stars": "147k",
+    "description": "Checks dependency manifests for standard-library pins, obsolete backports, unpinned entries, duplicate constraints, and yanked releases."
+  },
+  {
+    "id": "project-graveyard",
+    "name": "project-graveyard",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Finds abandoned side projects, explains why each died, and helps finish the one worth revisiting."
+  },
+  {
+    "id": "thinking-out-loud",
+    "name": "thinking-out-loud",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/thinking-out-loud",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Echoes voice rambles back as a scannable brief with model guesses quarantined and reversals flagged."
+  },
+  {
+    "id": "first-reader",
+    "name": "first-reader",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Simulates real readers going through a draft and reports where they lose interest, stop reading, and what they remember afterward."
+  },
+  {
+    "id": "scope-creep-detector",
+    "name": "scope-creep-detector",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/scope-creep-detector",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Checks whether a diff grew beyond its stated intent and recommends what to keep, split, or justify."
+  },
+  {
+    "id": "commit-archaeologist",
+    "name": "commit-archaeologist",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/commit-archaeologist",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Reconstructs why a file or code region exists from its introducing commit, later edits, co-changes, and intent clues."
+  },
+  {
+    "id": "advisor-orchestrator-worker",
+    "name": "advisor-orchestrator-worker",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Meta loop pairing an advisor, orchestrator, and worker model for multi-model execution."
+  },
+  {
+    "id": "self-improving-agent-skills",
+    "name": "self-improving-agent-skills",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Automatically optimizes agent skills against evaluations using Gemini and ADK."
+  },
+  {
+    "id": "open-capture",
+    "name": "open-capture",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/plugins/open-capture",
+    "category": "Claude mods",
+    "stars": "147k",
+    "description": "Universal coding-agent plugin in awesome-llm-apps."
+  },
+  {
+    "id": "no-ai-slop",
+    "name": "no-ai-slop",
+    "repo": "petergyang/no-ai-slop",
+    "url": "https://github.com/petergyang/no-ai-slop",
+    "category": "Claude mods",
+    "stars": "14.1k",
+    "description": "Reduces repetitive AI writing patterns while keeping a direct, concrete tone."
+  },
+  {
+    "id": "savvy-progress",
+    "name": "savvy-progress",
+    "repo": "JohnnyVizz/claude-kit",
+    "url": "https://github.com/JohnnyVizz/claude-kit/tree/main/plugins/savvy-progress",
+    "category": "Claude mods",
+    "stars": "N/D",
+    "description": "Tracks task and subagent progress during execution in Claude Code."
+  },
+  {
+    "id": "cache-tax",
+    "name": "cache-tax",
+    "repo": "karanb192/cache-tax",
+    "url": "https://github.com/karanb192/cache-tax",
+    "category": "Claude mods",
+    "stars": "N/D",
+    "description": "Monitors and optimizes prompt cache warming and session costs."
+  },
+  {
+    "id": "claude-reflect",
+    "name": "claude-reflect",
+    "repo": "BayramAnnakov/claude-reflect",
+    "url": "https://github.com/BayramAnnakov/claude-reflect",
+    "category": "Claude mods",
+    "stars": "N/D",
+    "description": "Captures corrections and preferences during sessions to update project rules."
+  },
+  {
+    "id": "vault-github-sync",
+    "name": "vault-github-sync",
+    "repo": "local/vault-github-sync",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Claude mods",
+    "stars": "N/D",
+    "description": "Updates and classifies collection skills from GitHub links or repositories."
+  },
+  {
+    "id": "mcp-apps-builder",
+    "name": "mcp-apps-builder",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills",
+    "category": "Frontend/UI",
+    "stars": "147k",
+    "description": "Skills under ai-mcp-app-builder for building interactive MCP Apps and generative UI experiences."
+  },
+  {
+    "id": "needle",
+    "name": "needle",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Frontend/UI",
+    "stars": "147k",
+    "description": "Semantic webpage search and source-sentence highlighting via a Chrome extension."
+  },
+  {
+    "id": "ripple",
+    "name": "ripple",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Frontend/UI",
+    "stars": "147k",
+    "description": "Flags related inconsistencies and suggested fixes as you edit a Google Doc."
+  },
+  {
+    "id": "take-back-your-tv",
+    "name": "take-back-your-tv",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Frontend/UI",
+    "stars": "147k",
+    "description": "Uses a coding agent with a single file to swap a smart TV's ad-filled home screen for personal photos."
+  },
+  {
+    "id": "ux-designer",
+    "name": "ux-designer",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Frontend/UI",
+    "stars": "147k",
+    "description": "Reviews UX flows, layouts, and interface feedback."
+  },
+  {
+    "id": "impeccable",
+    "name": "impeccable",
+    "repo": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "category": "Frontend/UI",
+    "stars": "124k",
+    "description": "Design vocabulary and audit commands to refine interfaces and remove generic UI patterns."
+  },
+  {
+    "id": "unslop",
+    "name": "unslop",
+    "repo": "heydamir/unslop",
+    "url": "https://github.com/heydamir/unslop",
+    "category": "Frontend/UI",
+    "stars": "28k",
+    "description": "Step-by-step audit on spacing, colors, typography, and layout to remove template-like AI styling."
+  },
+  {
+    "id": "astryx",
+    "name": "astryx",
+    "repo": "meta/astryx",
+    "url": "https://github.com/meta/astryx",
+    "category": "Frontend/UI",
+    "stars": "35.7k",
+    "description": "Design system built on React 19 and StyleX with CLI, CSS overrides, and component swizzling."
+  },
+  {
+    "id": "excaliflow",
+    "name": "excaliflow",
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "category": "Animation",
+    "stars": "147k",
+    "description": "Hand-drawn diagrams with live animated flows and an MCP app."
+  },
+  {
+    "id": "gsap-skills",
+    "name": "gsap-skills",
+    "repo": "greensock/gsap-skills",
+    "url": "https://github.com/greensock/gsap-skills",
+    "category": "Animation",
+    "stars": "19.7k",
+    "description": "GSAP skills covering timelines, ScrollTrigger, plugins, framework integration, and performance."
+  },
+  {
+    "id": "stageshow",
+    "name": "stageshow",
+    "repo": "benjitaylor/skills",
+    "url": "https://github.com/benjitaylor/skills/tree/main/stageshow",
+    "category": "Animation",
+    "stars": "4.5k",
+    "description": "Creates interactive product demos with simulated UI, animated cursor, and visual layout checks."
+  }
+]
