@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en" data-ax-theme="neutral" data-audit="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pod v2 — Personal Web Directory &amp; Routing Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. META ASTRYX SEMANTIC DESIGN TOKEN ARCHITECTURE
+       Themes: neutral (@astryxdesign/theme-neutral), stone, matcha, dark
+       ========================================================================== */
+    :root,
+    [data-ax-theme="neutral"] {
+      --ax-theme-name: "@astryxdesign/theme-neutral";
+      --ax-surface-canvas: #F5F5F7;
+      --ax-surface-sidebar: #EBEBED;
+      --ax-surface-elevated: #FFFFFF;
+      --ax-surface-subtle: #F0F0F3;
+      --ax-surface-glass: rgba(255, 255, 255, 0.78);
+      --ax-border-subtle: rgba(0, 0, 0, 0.085);
+      --ax-border-strong: rgba(0, 0, 0, 0.22);
+      --ax-text-primary: #1D1D1F;
+      --ax-text-secondary: #4E4E54;
+      --ax-text-tertiary: #6A6A70;
+      --ax-accent: #0071E3;
+      --ax-accent-hover: #0060C2;
+      --ax-accent-soft: rgba(0, 113, 227, 0.11);
+      --ax-accent-ink: #0054B0;
+      --ax-status-online: #178246;
+      --ax-status-online-bg: rgba(23, 130, 70, 0.12);
+      --ax-status-staging: #AD5A06;
+      --ax-status-staging-bg: rgba(173, 90, 6, 0.12);
+      --ax-status-local: #4E4E54;
+      --ax-status-local-bg: rgba(78, 78, 84, 0.11);
+      --ax-radius-window: 14px;
+      --ax-radius-card: 12px;
+      --ax-radius-control: 9px;
+      --ax-radius-pill: 999px;
+      --ax-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px var(--ax-border-subtle);
+      --ax-shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.06), 0 0 0 0.5px var(--ax-border-strong);
+      --ax-shadow-glass: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --ax-shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--ax-border-strong);
+      --ax-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-ax-theme="stone"] {
+      --ax-theme-name: "@astryxdesign/theme-stone";
+      --ax-surface-canvas: #F3EFEA;
+      --ax-surface-sidebar: #E8E2D9;
+      --ax-surface-elevated: #FCFBF9;
+      --ax-surface-subtle: #EFEAE2;
+      --ax-surface-glass: rgba(252, 251, 249, 0.80);
+      --ax-border-subtle: rgba(44, 38, 31, 0.10);
+      --ax-border-strong: rgba(44, 38, 31, 0.25);
+      --ax-text-primary: #1F1C18;
+      --ax-text-secondary: #524B42;
+      --ax-text-tertiary: #6C6459;
+      --ax-accent: #8C4A27;
+      --ax-accent-hover: #733A1C;
+      --ax-accent-soft: rgba(140, 74, 39, 0.12);
+      --ax-accent-ink: #72391B;
+      --ax-status-online: #1C7542;
+      --ax-status-online-bg: rgba(28, 117, 66, 0.13);
+      --ax-status-staging: #9E5408;
+      --ax-status-staging-bg: rgba(158, 84, 8, 0.13);
+      --ax-status-local: #524B42;
+      --ax-status-local-bg: rgba(82, 75, 66, 0.12);
+      --ax-radius-window: 14px;
+      --ax-radius-card: 12px;
+      --ax-radius-control: 9px;
+      --ax-radius-pill: 999px;
+      --ax-shadow-card: 0 1px 2px rgba(31, 28, 24, 0.04), 0 0 0 0.5px var(--ax-border-subtle);
+      --ax-shadow-card-hover: 0 8px 24px rgba(31, 28, 24, 0.07), 0 0 0 0.5px var(--ax-border-strong);
+      --ax-shadow-glass: 0 4px 20px rgba(31, 28, 24, 0.06);
+      --ax-shadow-sheet: 0 24px 64px rgba(31, 28, 24, 0.20), 0 0 0 0.5px var(--ax-border-strong);
+    }
+
+    [data-ax-theme="matcha"] {
+      --ax-theme-name: "@astryxdesign/theme-matcha";
+      --ax-surface-canvas: #EEF3EE;
+      --ax-surface-sidebar: #E2EAE2;
+      --ax-surface-elevated: #FAFCFA;
+      --ax-surface-subtle: #E7EFE7;
+      --ax-surface-glass: rgba(250, 252, 250, 0.80);
+      --ax-border-subtle: rgba(22, 46, 28, 0.10);
+      --ax-border-strong: rgba(22, 46, 28, 0.24);
+      --ax-text-primary: #142418;
+      --ax-text-secondary: #3C5241;
+      --ax-text-tertiary: #536B58;
+      --ax-accent: #1E7A46;
+      --ax-accent-hover: #165F35;
+      --ax-accent-soft: rgba(30, 122, 70, 0.12);
+      --ax-accent-ink: #155B33;
+      --ax-status-online: #156F3D;
+      --ax-status-online-bg: rgba(21, 111, 61, 0.13);
+      --ax-status-staging: #995407;
+      --ax-status-staging-bg: rgba(153, 84, 7, 0.13);
+      --ax-status-local: #3C5241;
+      --ax-status-local-bg: rgba(60, 82, 65, 0.12);
+      --ax-radius-window: 14px;
+      --ax-radius-card: 12px;
+      --ax-radius-control: 9px;
+      --ax-radius-pill: 999px;
+      --ax-shadow-card: 0 1px 2px rgba(20, 36, 24, 0.04), 0 0 0 0.5px var(--ax-border-subtle);
+      --ax-shadow-card-hover: 0 8px 24px rgba(20, 36, 24, 0.07), 0 0 0 0.5px var(--ax-border-strong);
+      --ax-shadow-glass: 0 4px 20px rgba(20, 36, 24, 0.06);
+      --ax-shadow-sheet: 0 24px 64px rgba(20, 36, 24, 0.20), 0 0 0 0.5px var(--ax-border-strong);
+    }
+
+    [data-ax-theme="dark"] {
+      --ax-theme-name: "@astryxdesign/theme-dark";
+      --ax-surface-canvas: #131416;
+      --ax-surface-sidebar: #1B1C1F;
+      --ax-surface-elevated: #222327;
+      --ax-surface-subtle: #2B2C31;
+      --ax-surface-glass: rgba(27, 28, 31, 0.80);
+      --ax-border-subtle: rgba(255, 255, 255, 0.10);
+      --ax-border-strong: rgba(255, 255, 255, 0.24);
+      --ax-text-primary: #F5F5F7;
+      --ax-text-secondary: #B4B4BA;
+      --ax-text-tertiary: #8E8E95;
+      --ax-accent: #2997FF;
+      --ax-accent-hover: #4BA8FF;
+      --ax-accent-soft: rgba(41, 151, 255, 0.16);
+      --ax-accent-ink: #6BB8FF;
+      --ax-status-online: #32D74B;
+      --ax-status-online-bg: rgba(50, 215, 75, 0.15);
+      --ax-status-staging: #FF9F0A;
+      --ax-status-staging-bg: rgba(255, 159, 10, 0.16);
+      --ax-status-local: #B4B4BA;
+      --ax-status-local-bg: rgba(180, 180, 186, 0.14);
+      --ax-radius-window: 14px;
+      --ax-radius-card: 12px;
+      --ax-radius-control: 9px;
+      --ax-radius-pill: 999px;
+      --ax-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px var(--ax-border-subtle);
+      --ax-shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 0.5px var(--ax-border-strong);
+      --ax-shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.44);
+      --ax-shadow-sheet: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 0.5px var(--ax-border-strong);
+    }
+
+    /* ==========================================================================
+       2. APPLE HIG TYPOGRAPHY & ACCESSIBLE FOCUS SYSTEM
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--ax-surface-canvas);
+      color: var(--ax-text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 220ms var(--ax-ease), color 220ms var(--ax-ease);
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* High-visibility accessible focus rings across interactive controls */
+    :focus-visible {
+      outline: 2px solid var(--ax-accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--ax-accent-soft);
+    }
+
+    .mono {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       3. MACOS SPLIT VIEW SHELL & SIDEBAR
+       ========================================================================== */
+    .app-split {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 220ms var(--ax-ease);
+    }
+
+    @media (max-width: 940px) {
+      .app-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-split.sidebar-collapsed {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+
+    .app-split.sidebar-collapsed .sidebar {
+      padding: 0;
+      border-right: none;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar {
+      background-color: var(--ax-surface-sidebar);
+      border-right: 1px solid var(--ax-border-subtle);
+      padding: 18px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: background-color 220ms var(--ax-ease), border-color 220ms var(--ax-ease), opacity 180ms var(--ax-ease);
+    }
+
+    @media (max-width: 940px) {
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 284px;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 240ms var(--ax-ease);
+        box-shadow: var(--ax-shadow-sheet);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .app-split.sidebar-collapsed {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      z-index: 55;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 14px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .pod-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ax-accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px var(--ax-accent-soft);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ax-text-tertiary);
+    }
+
+    .nav-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 8px;
+    }
+
+    .nav-section-label {
+      padding: 8px 10px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ax-text-tertiary);
+    }
+
+    /* 44px minimum touch target on sidebar items */
+    .nav-item {
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--ax-radius-control);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ax-text-primary);
+      cursor: pointer;
+      transition: background-color 150ms var(--ax-ease), color 150ms var(--ax-ease);
+    }
+
+    .nav-item:hover {
+      background-color: var(--ax-accent-soft);
+    }
+
+    .nav-item[aria-pressed="true"] {
+      background-color: var(--ax-accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: var(--ax-radius-pill);
+      background: rgba(128, 128, 128, 0.14);
+      color: inherit;
+    }
+
+    .nav-item[aria-pressed="true"] .nav-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ax-border-subtle);
+    }
+
+    .audit-toggle-btn {
+      appearance: none;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-primary);
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--ax-radius-control);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms var(--ax-ease), background-color 160ms var(--ax-ease);
+    }
+
+    .audit-toggle-btn[aria-pressed="true"] {
+      border-color: var(--ax-accent);
+      background: var(--ax-accent-soft);
+      color: var(--ax-accent-ink);
+    }
+
+    .sync-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .subtle-btn {
+      appearance: none;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-secondary);
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: var(--ax-radius-control);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 150ms var(--ax-ease), color 150ms var(--ax-ease), background-color 150ms var(--ax-ease);
+    }
+
+    .subtle-btn:hover {
+      border-color: var(--ax-border-strong);
+      color: var(--ax-text-primary);
+      background: var(--ax-surface-subtle);
+    }
+
+    /* ==========================================================================
+       4. LIQUID GLASS FLOATING TOOLBAR (STRICTLY TOP CHROME — NO CARD STACKING)
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .floating-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--ax-surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--ax-border-subtle);
+      box-shadow: var(--ax-shadow-glass);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-primary);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--ax-radius-control);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 150ms var(--ax-ease), background-color 150ms var(--ax-ease);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--ax-border-strong);
+      background: var(--ax-surface-subtle);
+    }
+
+    .view-heading-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .view-breadcrumb {
+      font-size: 12px;
+      color: var(--ax-text-tertiary);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 248px;
+    }
+
+    @media (max-width: 600px) {
+      .search-box {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 72px 8px 35px;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-elevated);
+      border-radius: var(--ax-radius-control);
+      font-size: 14px;
+      transition: border-color 150ms var(--ax-ease);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ax-accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ax-text-tertiary);
+      pointer-events: none;
+    }
+
+    .shortcut-pill {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--ax-surface-subtle);
+      border: 1px solid var(--ax-border-subtle);
+      color: var(--ax-text-tertiary);
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--ax-surface-subtle);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-control);
+      padding: 2px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ax-text-secondary);
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--ax-ease), color 150ms var(--ax-ease);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-pills {
+      display: inline-flex;
+      background: var(--ax-surface-subtle);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-pill);
+      padding: 2px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .theme-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ax-text-secondary);
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: var(--ax-radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ax-ease), color 150ms var(--ax-ease);
+    }
+
+    .theme-pill[aria-pressed="true"] {
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .primary-btn {
+      appearance: none;
+      border: none;
+      background: var(--ax-accent);
+      color: #FFFFFF;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--ax-radius-control);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ax-ease), transform 140ms var(--ax-ease);
+    }
+
+    .primary-btn:hover {
+      background: var(--ax-accent-hover);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       5. CONTENT BODY, QUICK-LAUNCH DOCK & TELEMETRY STRIP
+       ========================================================================== */
+    .content-body {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .audit-banner {
+      display: none;
+      background: var(--ax-surface-elevated);
+      border: 1.5px dashed var(--ax-accent);
+      border-radius: var(--ax-radius-card);
+      padding: 14px 18px;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    [data-audit="on"] .audit-banner {
+      display: flex;
+    }
+
+    [data-audit="on"] .nav-item,
+    [data-audit="on"] .card-action-btn,
+    [data-audit="on"] .dock-chip,
+    [data-audit="on"] .icon-btn,
+    [data-audit="on"] .primary-btn {
+      outline: 1px dashed var(--ax-accent);
+      outline-offset: -2px;
+    }
+
+    .audit-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-badge {
+      padding: 5px 10px;
+      border-radius: var(--ax-radius-pill);
+      background: var(--ax-accent-soft);
+      color: var(--ax-accent-ink);
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Quick-Launch Pinned Strip for Instant Entrypoint Access */
+    .quick-dock {
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-card);
+      box-shadow: var(--ax-shadow-card);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dock-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ax-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .dock-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .dock-chip {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--ax-radius-control);
+      background: var(--ax-surface-subtle);
+      border: 1px solid var(--ax-border-subtle);
+      color: var(--ax-text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 150ms var(--ax-ease), background-color 150ms var(--ax-ease), transform 150ms var(--ax-ease);
+    }
+
+    .dock-chip:hover {
+      border-color: var(--ax-accent);
+      background: var(--ax-accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .dock-chip-route {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--ax-accent-ink);
+    }
+
+    /* Animated Metric Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-card);
+      box-shadow: var(--ax-shadow-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background-color 220ms var(--ax-ease), border-color 220ms var(--ax-ease);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ax-text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ax-text-primary);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--ax-text-secondary);
+    }
+
+    .status-line {
+      min-height: 20px;
+      color: var(--ax-text-secondary);
+    }
+
+    /* ==========================================================================
+       6. WEBSITE CARDS (SOLID ELEVATED SURFACE) & COMPACT LIST
+       ========================================================================== */
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .sites-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-card {
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-card);
+      box-shadow: var(--ax-shadow-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 180ms var(--ax-ease), transform 180ms var(--ax-ease), box-shadow 180ms var(--ax-ease), background-color 220ms var(--ax-ease);
+    }
+
+    .site-card:hover {
+      border-color: var(--ax-border-strong);
+      box-shadow: var(--ax-shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ax-text-tertiary);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .route-pill-btn {
+      appearance: none;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-accent-soft);
+      color: var(--ax-accent-ink);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 140ms var(--ax-ease), background-color 140ms var(--ax-ease);
+    }
+
+    .route-pill-btn:hover {
+      border-color: var(--ax-accent);
+    }
+
+    .site-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--ax-radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-badge.online {
+      background: var(--ax-status-online-bg);
+      color: var(--ax-status-online);
+    }
+
+    .status-badge.staging {
+      background: var(--ax-status-staging-bg);
+      color: var(--ax-status-staging);
+    }
+
+    .status-badge.local {
+      background: var(--ax-status-local-bg);
+      color: var(--ax-status-local);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .site-summary {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--ax-text-secondary);
+      line-height: 1.52;
+    }
+
+    .card-bottom {
+      padding-top: 14px;
+      border-top: 1px solid var(--ax-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--ax-surface-subtle);
+      color: var(--ax-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-action-btn {
+      appearance: none;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-elevated);
+      color: var(--ax-text-primary);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: var(--ax-radius-control);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 150ms var(--ax-ease), border-color 150ms var(--ax-ease), transform 130ms var(--ax-ease);
+    }
+
+    .card-action-btn:hover {
+      border-color: var(--ax-border-strong);
+      background: var(--ax-surface-subtle);
+    }
+
+    .card-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .card-action-btn.pinned {
+      border-color: var(--ax-accent);
+      background: var(--ax-accent-soft);
+      color: var(--ax-accent-ink);
+    }
+
+    .card-action-btn.launch {
+      background: var(--ax-text-primary);
+      color: var(--ax-surface-elevated);
+      border-color: var(--ax-text-primary);
+    }
+
+    .card-action-btn.launch:hover {
+      opacity: 0.9;
+    }
+
+    /* Compact List View */
+    .sites-list {
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-card);
+      box-shadow: var(--ax-shadow-card);
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: 128px 205px 1fr 112px auto;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+      transition: background-color 140ms var(--ax-ease);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row:hover {
+      background: var(--ax-surface-subtle);
+    }
+
+    @media (max-width: 980px) {
+      .list-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+      .list-desc, .list-status-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .list-desc {
+      color: var(--ax-text-secondary);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-card {
+      background: var(--ax-surface-elevated);
+      border: 1px dashed var(--ax-border-strong);
+      border-radius: var(--ax-radius-card);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--ax-text-secondary);
+    }
+
+    /* ==========================================================================
+       7. STAGESHOW ROUTE INSPECTOR SHEET (SLIDE-OVER + ARROW STEPPER)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: none;
+      justify-content: flex-end;
+      z-index: 70;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+      animation: fadeBackdrop 180ms var(--ax-ease);
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .inspector-sheet {
+      width: 100%;
+      max-width: 590px;
+      height: 100%;
+      background: var(--ax-surface-elevated);
+      border-left: 1px solid var(--ax-border-subtle);
+      box-shadow: var(--ax-shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: slideSheetIn 240ms var(--ax-ease);
+    }
+
+    @keyframes slideSheetIn {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .sheet-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      background: var(--ax-surface-elevated);
+      z-index: 5;
+    }
+
+    .sheet-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .faux-browser {
+      border: 1px solid var(--ax-border-strong);
+      border-radius: 11px;
+      background: var(--ax-surface-canvas);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      background: var(--ax-surface-sidebar);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .traffic-lights span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tl-close { background: #FF5F56; }
+    .tl-min { background: #FFBD2E; }
+    .tl-max { background: #27C93F; }
+
+    .address-pill {
+      flex: 1;
+      min-width: 0;
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: 7px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-stage {
+      position: relative;
+      padding: 18px;
+      min-height: 224px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .stage-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+    }
+
+    .stage-mock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stage-mock-tile {
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      transition: border-color 200ms var(--ax-ease), background-color 200ms var(--ax-ease);
+    }
+
+    .stage-mock-tile.active-demo {
+      border-color: var(--ax-accent);
+      background: var(--ax-accent-soft);
+    }
+
+    .stage-pointer {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 8;
+      transition: transform 700ms var(--ax-ease), opacity 220ms var(--ax-ease);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    }
+
+    .inspector-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .inspector-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--ax-surface-subtle);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-control);
+      padding: 12px;
+    }
+
+    .detail-list {
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-control);
+      overflow: hidden;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+      font-size: 13px;
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       8. ADD / EDIT SITE MODAL SHEET
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.44);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeBackdrop 160ms var(--ax-ease);
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--ax-surface-elevated);
+      border: 1px solid var(--ax-border-subtle);
+      border-radius: var(--ax-radius-window);
+      box-shadow: var(--ax-shadow-sheet);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--ax-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-form {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .modal-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ax-text-secondary);
+    }
+
+    .form-field input,
+    .form-field select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--ax-border-subtle);
+      background: var(--ax-surface-canvas);
+      border-radius: var(--ax-radius-control);
+      font-size: 14px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--ax-accent);
+      background: var(--ax-surface-elevated);
+    }
+
+    .modal-footer {
+      grid-column: 1 / -1;
+      padding-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       9. REDUCED MOTION COMPLIANCE
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .site-card:hover, .dock-chip:hover {
+        transform: none;
+      }
+    }
+
+    /* ==========================================================================
+       SKILLS VAULT SHELF (vertical spines)
+       ========================================================================== */
+    .vault-shelf { min-width: 0; margin: 0 0 24px; padding: 20px; background: var(--ax-surface-elevated); border-radius: var(--ax-radius-card); box-shadow: var(--ax-shadow-card); }
+    .vault-shelf[hidden] { display: none; }
+    .vault-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+    .vault-head h2 { margin: 0; font-size: 18px; }
+    .vault-head span { color: var(--ax-text-secondary); font-size: 13px; }
+    .vault-scroll { overflow-x: auto; padding: 22px 2px 0; }
+    .vault-books { display: flex; align-items: flex-end; gap: 4px; width: max-content; min-width: 100%; height: 320px; border-bottom: 6px solid var(--ax-border-strong); }
+    .vault-spine { flex: 1 0 30px; min-width: 30px; display: flex; align-items: flex-end; justify-content: center; padding: 14px 0; border-radius: 4px 4px 0 0; color: #0B0B0C; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); transition: transform 220ms var(--ax-ease); }
+    .vault-spine:hover, .vault-spine:focus-visible { transform: translateY(-16px); }
+    .vault-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .vault-caption { min-height: 24px; margin: 12px 0; font-size: 13px; color: var(--ax-text-secondary); overflow-wrap: anywhere; }
+    .vault-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vault-legend button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-pill); cursor: pointer; font-size: 13px; }
+    .vault-legend button[aria-pressed="true"] { background: var(--ax-accent-soft); border-color: var(--ax-accent); font-weight: 600; }
+    .vault-swatch { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+    @media (pointer: coarse) { .vault-spine { flex-basis: 44px; min-width: 44px; } }
+    @media (prefers-reduced-motion: reduce) { .vault-spine { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-split" id="app-split">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Pod navigation sidebar">
+      <div>
+        <div class="brand-header">
+          <div class="brand-identity">
+            <span class="pod-mark" aria-hidden="true">p</span>
+            <div>
+              <div class="brand-title">Pod v2</div>
+              <div class="brand-sub mono">pod.francesco.dev</div>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Domains">
+          <div class="nav-section">
+            <div class="nav-section-label">Domains</div>
+            <button type="button" class="nav-item" data-domain="All Websites" aria-pressed="true">
+              <span class="nav-item-left">
+                <span aria-hidden="true">◈</span>
+                <span class="nav-item-label">All Websites</span>
+              </span>
+              <span class="nav-count tabular" id="count-all">0</span>
+            </button>
+            <button type="button" class="nav-item" data-domain="Engineering & DevTools" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">⌘</span>
+                <span class="nav-item-label">Engineering &amp; DevTools</span>
+              </span>
+              <span class="nav-count tabular" id="count-eng">0</span>
+            </button>
+            <button type="button" class="nav-item" data-domain="AI & Agents" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">✦</span>
+                <span class="nav-item-label">AI &amp; Agents</span>
+              </span>
+              <span class="nav-count tabular" id="count-ai">0</span>
+            </button>
+            <button type="button" class="nav-item" data-domain="Creative & Media" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">♫</span>
+                <span class="nav-item-label">Creative &amp; Media</span>
+              </span>
+              <span class="nav-count tabular" id="count-creative">0</span>
+            </button>
+            <button type="button" class="nav-item" data-domain="Personal & Life" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">◎</span>
+                <span class="nav-item-label">Personal &amp; Life</span>
+              </span>
+              <span class="nav-count tabular" id="count-life">0</span>
+            </button>
+          </div>
+
+          <div class="nav-section" style="margin-top: 16px;">
+            <div class="nav-section-label">Quick Filters</div>
+            <button type="button" class="nav-item" id="filter-pinned-btn" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">★</span>
+                <span class="nav-item-label">Pinned</span>
+              </span>
+              <span class="nav-count tabular" id="count-pinned">0</span>
+            </button>
+            <button type="button" class="nav-item" id="filter-online-btn" aria-pressed="false">
+              <span class="nav-item-left">
+                <span aria-hidden="true">●</span>
+                <span class="nav-item-label">Live Online</span>
+              </span>
+              <span class="nav-count tabular" id="count-online">0</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="audit-toggle-btn" id="craft-audit-btn" aria-pressed="false">
+          <span>Apple HIG + Astryx Audit</span>
+          <span class="mono" id="audit-state-label">OFF</span>
+        </button>
+
+        <div class="sync-row">
+          <button type="button" class="subtle-btn" id="import-json-btn">Import pod.json</button>
+          <button type="button" class="subtle-btn" id="export-json-btn">Export pod.json</button>
+        </div>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden />
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Liquid Glass Floating Toolbar (Restricted Strictly to Top Chrome) -->
+      <header class="floating-toolbar">
+        <div class="toolbar-left">
+          <button
+            type="button"
+            class="icon-btn"
+            id="sidebar-toggle-btn"
+            aria-label="Toggle navigation sidebar"
+            aria-expanded="true"
+            title="Toggle Sidebar"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+            </svg>
+          </button>
+
+          <div class="view-heading-group">
+            <h1 class="view-title" id="active-view-title">All Websites</h1>
+            <span class="view-breadcrumb mono" id="active-token-breadcrumb">@astryxdesign/theme-neutral · 44px HIG targets</span>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="quick-search-input"
+              class="search-input"
+              placeholder="Search routes, domains, stack..."
+              aria-label="Search websites"
+            />
+            <span class="shortcut-pill" aria-hidden="true">⌘K /</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="View layout">
+            <button type="button" class="seg-btn" data-layout="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="seg-btn" data-layout="list" aria-pressed="false">List</button>
+          </div>
+
+          <div class="theme-pills" role="group" aria-label="Astryx theme tokens">
+            <button type="button" class="theme-pill" data-theme="neutral" aria-pressed="true">
+              <span class="swatch" style="background:#F5F5F7;" aria-hidden="true"></span>
+              <span>Neutral</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme="stone" aria-pressed="false">
+              <span class="swatch" style="background:#E8E2D9;" aria-hidden="true"></span>
+              <span>Stone</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme="matcha" aria-pressed="false">
+              <span class="swatch" style="background:#1E7A46;" aria-hidden="true"></span>
+              <span>Matcha</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme="dark" aria-pressed="false">
+              <span class="swatch" style="background:#1C1C1F;" aria-hidden="true"></span>
+              <span>Dark</span>
+            </button>
+          </div>
+
+          <button type="button" class="primary-btn" id="open-add-modal-btn">
+            <span aria-hidden="true">+</span>
+            <span>Add Site</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Craft Audit Banner -->
+        <section class="audit-banner" aria-label="Apple HIG and Astryx Craft Audit">
+          <div>
+            <strong style="font-size: 14px;">Apple HIG + Astryx v2 Craft Audit Active</strong>
+            <div style="font-size: 13px; color: var(--ax-text-secondary);">
+              Outlined controls verify <code>min-height: 44px</code> touch targets. Solid elevated cards sit over canvas without stacked glass.
+            </div>
+          </div>
+          <div class="audit-pills">
+            <span class="audit-badge" id="audit-token-chip">Theme: Neutral</span>
+            <span class="audit-badge">44px Hit Targets</span>
+            <span class="audit-badge">Arrow Sheet Nav</span>
+          </div>
+        </section>
+
+        <!-- Quick-Launch Pinned Dock Strip -->
+        <section class="quick-dock" aria-label="Pinned quick launch routes">
+          <span class="dock-label">Pinned Entrypoints</span>
+          <div class="dock-list" id="pinned-dock-list"></div>
+        </section>
+
+        <!-- Smooth Animated Metric Strip -->
+        <section class="metrics-grid" aria-label="Directory telemetry">
+          <article class="metric-card">
+            <div class="metric-label">
+              <span>Total Sites</span>
+              <span class="mono">ROUTES</span>
+            </div>
+            <div class="metric-value" id="metric-total">0</div>
+            <div class="metric-sub">Matching active filters</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">
+              <span>Online Services</span>
+              <span class="mono" style="color: var(--ax-status-online);">200 OK</span>
+            </div>
+            <div class="metric-value" id="metric-online">0</div>
+            <div class="metric-sub">Live production routes</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">
+              <span>Pinned Hubs</span>
+              <span class="mono">QUICK</span>
+            </div>
+            <div class="metric-value" id="metric-pinned">0</div>
+            <div class="metric-sub">Quick-launch dock items</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">
+              <span>Avg Latency (ms)</span>
+              <span class="mono">EDGE</span>
+            </div>
+            <div class="metric-value" id="metric-latency">0</div>
+            <div class="metric-sub">Mean edge route response</div>
+          </article>
+        </section>
+
+        <!-- Skills Vault shelf -->
+        <section class="vault-shelf" id="vault-shelf" aria-labelledby="vault-title">
+          <div class="vault-head">
+            <h2 id="vault-title">Skills Vault shelf</h2>
+            <span id="vault-count" role="status"></span>
+          </div>
+          <div class="vault-scroll"><div class="vault-books" id="vault-books"></div></div>
+          <p class="vault-caption mono" id="vault-caption"></p>
+          <div class="vault-legend" id="vault-legend" role="group" aria-label="Skill category"></div>
+        </section>
+
+        <div class="status-line mono" id="status-announcement" role="status" aria-live="polite"></div>
+
+        <!-- Website Directory Container -->
+        <section id="directory-container" aria-label="Registered websites"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Stageshow Route Inspector Sheet (Slide-Over + Prev/Next + Arrow Keys) -->
+  <div class="sheet-backdrop" id="inspector-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="inspector-sheet">
+      <div class="sheet-header">
+        <div>
+          <div class="mono" style="color: var(--ax-text-tertiary);" id="inspector-route-crumb">/vault · AI &amp; Agents</div>
+          <h2 id="inspector-title" style="margin: 2px 0 0; font-size: 18px; font-weight: 700;">Skills Vault</h2>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="icon-btn" id="inspector-prev-btn" aria-label="Previous route" title="Previous route (←)">←</button>
+          <button type="button" class="icon-btn" id="inspector-next-btn" aria-label="Next route" title="Next route (→)">→</button>
+          <button type="button" class="card-action-btn" id="inspector-copy-btn">Copy URL</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="primary-btn" id="inspector-launch-link">Open ↗</a>
+          <button type="button" class="icon-btn" id="inspector-close-btn" aria-label="Close inspector" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Faux Browser Window (Stageshow Preview) -->
+        <div class="faux-browser">
+          <div class="browser-bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl-close"></span>
+              <span class="tl-min"></span>
+              <span class="tl-max"></span>
+            </div>
+            <div class="address-pill mono">
+              <span id="browser-address-text">https://pod.francesco.dev/vault</span>
+              <span id="browser-http-pill" style="color: var(--ax-status-online);">HTTP 200</span>
+            </div>
+          </div>
+
+          <div class="browser-stage" id="browser-stage">
+            <svg class="stage-pointer" id="stage-pointer" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 2L20 11.5L12.5 14L9.5 21.5L4 2Z" fill="var(--ax-text-primary)" stroke="var(--ax-surface-elevated)" stroke-width="1.5" />
+            </svg>
+
+            <div class="stage-app-header">
+              <div>
+                <div class="mono" style="color: var(--ax-text-tertiary);" id="stage-preview-domain">pod.francesco.dev/vault</div>
+                <strong id="stage-preview-name" style="font-size: 15px;">Skills Vault</strong>
+              </div>
+              <span class="meta-chip mono" id="stage-preview-deploy">GitHub Pages</span>
+            </div>
+
+            <div class="stage-mock-grid" id="stage-mock-grid"></div>
+          </div>
+        </div>
+
+        <!-- Live Health Readout -->
+        <div class="inspector-stats">
+          <div class="stat-box">
+            <div class="mono" style="color: var(--ax-text-tertiary);">HTTP STATUS</div>
+            <div class="tabular" id="inspector-http-code" style="font-size: 22px; font-weight: 700; margin-top: 4px;">200</div>
+          </div>
+          <div class="stat-box">
+            <div class="mono" style="color: var(--ax-text-tertiary);">LATENCY (MS)</div>
+            <div class="tabular" id="inspector-latency-val" style="font-size: 22px; font-weight: 700; margin-top: 4px;">14</div>
+          </div>
+          <div class="stat-box">
+            <div class="mono" style="color: var(--ax-text-tertiary);">UPTIME (%)</div>
+            <div class="tabular" id="inspector-uptime-val" style="font-size: 22px; font-weight: 700; margin-top: 4px;">99.9</div>
+          </div>
+        </div>
+
+        <!-- Route Specification -->
+        <div class="detail-list">
+          <div class="detail-item">
+            <span style="color: var(--ax-text-secondary);">Domain Group</span>
+            <strong id="detail-domain-group">AI &amp; Agents</strong>
+          </div>
+          <div class="detail-item">
+            <span style="color: var(--ax-text-secondary);">Route Path</span>
+            <code class="mono" id="detail-route-path">/vault</code>
+          </div>
+          <div class="detail-item">
+            <span style="color: var(--ax-text-secondary);">Full Entrypoint URL</span>
+            <code class="mono" id="detail-full-url">https://pod.francesco.dev/vault</code>
+          </div>
+          <div class="detail-item">
+            <span style="color: var(--ax-text-secondary);">Deployment Target</span>
+            <span id="detail-deploy-target">GitHub Pages</span>
+          </div>
+          <div class="detail-item">
+            <span style="color: var(--ax-text-secondary);">Tech Stack</span>
+            <span class="mono" id="detail-stack">Static HTML · skills-db.json</span>
+          </div>
+        </div>
+
+        <p id="detail-description" style="margin: 0; font-size: 14px; color: var(--ax-text-secondary);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Website Modal Sheet -->
+  <div class="modal-backdrop" id="site-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="site-modal-title" style="margin: 0; font-size: 17px; font-weight: 700;">Register Website Route</h2>
+        <button type="button" class="icon-btn" id="close-site-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form class="modal-form" id="site-modal-form">
+        <input type="hidden" id="edit-site-id" />
+
+        <div class="form-field">
+          <label for="form-site-name">Website Name</label>
+          <input type="text" id="form-site-name" placeholder="e.g. Prompt Eval Bench" required />
+        </div>
+
+        <div class="form-field">
+          <label for="form-site-route">Pod Route Path</label>
+          <input type="text" id="form-site-route" placeholder="/eval" required />
+        </div>
+
+        <div class="form-field full">
+          <label for="form-site-url">Full Destination URL</label>
+          <input type="url" id="form-site-url" placeholder="https://pod.francesco.dev/eval" required />
+        </div>
+
+        <div class="form-field">
+          <label for="form-site-domain">Domain Category</label>
+          <select id="form-site-domain">
+            <option value="Engineering & DevTools">Engineering &amp; DevTools</option>
+            <option value="AI & Agents">AI &amp; Agents</option>
+            <option value="Creative & Media">Creative &amp; Media</option>
+            <option value="Personal & Life">Personal &amp; Life</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="form-site-status">Service Status</label>
+          <select id="form-site-status">
+            <option value="Online">Online</option>
+            <option value="Staging">Staging</option>
+            <option value="Local">Local</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="form-site-stack">Stack Summary</label>
+          <input type="text" id="form-site-stack" placeholder="React · TypeScript" required />
+        </div>
+
+        <div class="form-field">
+          <label for="form-site-deploy">Deployment Target</label>
+          <input type="text" id="form-site-deploy" placeholder="GitHub Pages" required />
+        </div>
+
+        <div class="form-field full">
+          <label for="form-site-summary">Purpose &amp; Description</label>
+          <input type="text" id="form-site-summary" placeholder="Concise description of this web hub..." required />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="subtle-btn" id="cancel-site-modal-btn" style="padding: 0 16px;">Cancel</button>
+          <button type="submit" class="primary-btn" id="save-site-submit-btn">Save Route</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       INITIAL PERSONAL WEB ECOSYSTEM DATA
+       ========================================================================== */
+    const INITIAL_SITES = [
+      {
+        id: "skills-vault",
+        name: "Skills Vault",
+        route: "/vault",
+        url: "https://pod.francesco.dev/vault",
+        domain: "AI & Agents",
+        status: "Online",
+        pinned: true,
+        latency: 14,
+        httpStatus: 200,
+        uptime: 99.9,
+        deployTarget: "GitHub Pages",
+        stack: "Static HTML · skills-db.json",
+        summary: "Curated software engineering skills, Claude mods, and GitHub repositories backed by a persistent JSON database.",
+        isCustom: false,
+        previewTiles: [
+          { title: "30 Indexed Skills", sub: "Backend · Claude mods · UI" },
+          { title: "On-Demand Build", sub: "build-vault.mjs + Git DB" }
+        ]
+      },
+      {
+        id: "fvg-backtester",
+        name: "FVG Backtester",
+        route: "/fvg",
+        url: "https://pod.francesco.dev/fvg",
+        domain: "Engineering & DevTools",
+        status: "Online",
+        pinned: true,
+        latency: 26,
+        httpStatus: 200,
+        uptime: 99.8,
+        deployTarget: "Cloudflare Pages",
+        stack: "TypeScript · Canvas · Yahoo API",
+        summary: "Opening Range Breakout and Fair Value Gap backtester with monthly P&L calendar and S&P 500 benchmark comparison.",
+        isCustom: false,
+        previewTiles: [
+          { title: "ORB + FVG Engine", sub: "NQ1! & ES1! Session Replay" },
+          { title: "Monthly P&L Matrix", sub: "Benchmarked vs SPY" }
+        ]
+      },
+      {
+        id: "swagger-release-portal",
+        name: "Swagger Release Portal",
+        route: "/docs-api",
+        url: "https://pod.francesco.dev/docs-api",
+        domain: "Engineering & DevTools",
+        status: "Online",
+        pinned: true,
+        latency: 19,
+        httpStatus: 200,
+        uptime: 99.9,
+        deployTarget: "Internal Edge",
+        stack: "OpenAPI 3.1 · Bitbucket API",
+        summary: "Unified Swagger API documentation hub and Bitbucket pull-request release tracker for backend services.",
+        isCustom: false,
+        previewTiles: [
+          { title: "OpenAPI 3.1 Specs", sub: "12 Microservices Indexed" },
+          { title: "Bitbucket Release Queue", sub: "PR & Changelog Diffs" }
+        ]
+      },
+      {
+        id: "riviera-run-club",
+        name: "Riviera Run Club",
+        route: "/rrc",
+        url: "https://pod.francesco.dev/rrc",
+        domain: "Personal & Life",
+        status: "Online",
+        pinned: true,
+        latency: 16,
+        httpStatus: 200,
+        uptime: 99.9,
+        deployTarget: "GitHub Pages",
+        stack: "PWA · GPX Routes · Nice FR",
+        summary: "Community running club hub in Nice with weekly Promenade & Cap routes, pace groups, and RSVP board.",
+        isCustom: false,
+        previewTiles: [
+          { title: "Saturday Coastal 12K", sub: "Promenade des Anglais · 08:30" },
+          { title: "Pace Groups", sub: "4:15 /km · 4:45 /km · 5:15 /km" }
+        ]
+      },
+      {
+        id: "schedule-habit-hub",
+        name: "Schedule & Habit Hub",
+        route: "/planner",
+        url: "http://localhost:4173/planner",
+        domain: "Personal & Life",
+        status: "Local",
+        pinned: false,
+        latency: 8,
+        httpStatus: 200,
+        uptime: 100.0,
+        deployTarget: "Local Vite Server",
+        stack: "React · LocalStorage · ICS",
+        summary: "Weekly running mileage planner, strength training splits, and daily habit consistency tracker.",
+        isCustom: false,
+        previewTiles: [
+          { title: "Weekly Run Volume", sub: "42.5 km Logged" },
+          { title: "Gym & Habit Cadence", sub: "11-Week Active Streak" }
+        ]
+      },
+      {
+        id: "suno-studio-notes",
+        name: "Suno Studio Notes",
+        route: "/audio-lab",
+        url: "https://staging.pod.francesco.dev/audio-lab",
+        domain: "Creative & Media",
+        status: "Staging",
+        pinned: false,
+        latency: 34,
+        httpStatus: 206,
+        uptime: 98.7,
+        deployTarget: "Vercel Preview",
+        stack: "Prompt DSL · Audio Tags",
+        summary: "Lyric notebook, dembow rhythm templates, and vocal style prompt builder for Latin urban music production.",
+        isCustom: false,
+        previewTiles: [
+          { title: "Arrangement Tags", sub: "[Intro] [Pre-Hook] [Drop]" },
+          { title: "92–98 BPM Presets", sub: "Melodic Reggaeton & Dembow" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "pod_apple_astryx_v2_sites_v1";
+    const THEME_KEY = "pod_apple_astryx_v2_theme_v1";
+    const LAYOUT_KEY = "pod_apple_astryx_v2_layout_v1";
+
+    /* ==========================================================================
+       STATE & PERSISTENCE
+       ========================================================================== */
+    function loadSites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(INITIAL_SITES);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(INITIAL_SITES);
+      } catch {
+        return structuredClone(INITIAL_SITES);
+      }
+    }
+
+    let sites = loadSites();
+    let selectedDomain = "All Websites";
+    let filterPinnedOnly = false;
+    let filterOnlineOnly = false;
+    let searchQuery = "";
+    let layoutMode = localStorage.getItem(LAYOUT_KEY) || "grid";
+    let currentTheme = localStorage.getItem(THEME_KEY) || "neutral";
+    let inspectedSiteId = null;
+
+    function saveSites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+    }
+
+    function announceStatus(text) {
+      const el = document.getElementById("status-announcement");
+      if (el) el.textContent = text;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function copyTextSafe(text, confirmationMsg) {
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        announceStatus(confirmationMsg || `Copied ${text} to clipboard.`);
+      } catch {
+        announceStatus(`Value: ${text}`);
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    /* ==========================================================================
+       SMOOTH requestAnimationFrame NUMBER COUNTER
+       ========================================================================== */
+    const activeCounters = new Map();
+    const isReducedMotion = () =>
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function animateNumber(elementId, targetValue, decimals = 0, duration = 420) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      const prev = activeCounters.get(elementId);
+      if (prev && prev.rafId) {
+        cancelAnimationFrame(prev.rafId);
+      }
+
+      const startValue = prev ? prev.current : 0;
+      const numericTarget = Number(targetValue) || 0;
+
+      if (isReducedMotion() || startValue === numericTarget) {
+        el.textContent = numericTarget.toFixed(decimals);
+        activeCounters.set(elementId, { current: numericTarget, rafId: null });
+        return;
+      }
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = startValue + (numericTarget - startValue) * eased;
+
+        el.textContent = current.toFixed(decimals);
+        activeCounters.set(elementId, { current, rafId: null });
+
+        if (t < 1) {
+          const rafId = requestAnimationFrame(step);
+          activeCounters.set(elementId, { current, rafId });
+        } else {
+          el.textContent = numericTarget.toFixed(decimals);
+          activeCounters.set(elementId, { current: numericTarget, rafId: null });
+        }
+      }
+
+      const rafId = requestAnimationFrame(step);
+      activeCounters.set(elementId, { current: startValue, rafId });
+    }
+
+    /* ==========================================================================
+       FILTERING, QUICK DOCK & TELEMETRY
+       ========================================================================== */
+    function getFilteredSites() {
+      const q = searchQuery.trim().toLowerCase();
+      return sites.filter((site) => {
+        const matchDomain = selectedDomain === "All Websites" || site.domain === selectedDomain;
+        const matchPinned = !filterPinnedOnly || Boolean(site.pinned);
+        const matchOnline = !filterOnlineOnly || site.status === "Online";
+        const matchSearch =
+          !q ||
+          site.name.toLowerCase().includes(q) ||
+          site.route.toLowerCase().includes(q) ||
+          site.url.toLowerCase().includes(q) ||
+          site.domain.toLowerCase().includes(q) ||
+          site.stack.toLowerCase().includes(q) ||
+          site.summary.toLowerCase().includes(q);
+
+        return matchDomain && matchPinned && matchOnline && matchSearch;
+      });
+    }
+
+    function updateSidebarCounts() {
+      document.getElementById("count-all").textContent = String(sites.length);
+      document.getElementById("count-eng").textContent = String(
+        sites.filter((s) => s.domain === "Engineering & DevTools").length
+      );
+      document.getElementById("count-ai").textContent = String(
+        sites.filter((s) => s.domain === "AI & Agents").length
+      );
+      document.getElementById("count-creative").textContent = String(
+        sites.filter((s) => s.domain === "Creative & Media").length
+      );
+      document.getElementById("count-life").textContent = String(
+        sites.filter((s) => s.domain === "Personal & Life").length
+      );
+      document.getElementById("count-pinned").textContent = String(
+        sites.filter((s) => s.pinned).length
+      );
+      document.getElementById("count-online").textContent = String(
+        sites.filter((s) => s.status === "Online").length
+      );
+    }
+
+    function renderPinnedDock() {
+      const dockList = document.getElementById("pinned-dock-list");
+      const pinnedSites = sites.filter((s) => s.pinned);
+
+      if (!pinnedSites.length) {
+        dockList.innerHTML = `<span class="mono" style="color: var(--ax-text-tertiary);">No pinned routes yet — star any route card to pin here.</span>`;
+        return;
+      }
+
+      dockList.innerHTML = pinnedSites
+        .map(
+          (site) => `
+          <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="dock-chip">
+            <span>${escapeHtml(site.name)}</span>
+            <span class="dock-chip-route">${escapeHtml(site.route)} ↗</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function updateMetrics(filteredList) {
+      const total = filteredList.length;
+      const online = filteredList.filter((s) => s.status === "Online").length;
+      const pinned = filteredList.filter((s) => s.pinned).length;
+      const avgLatency =
+        total > 0
+          ? Math.round(filteredList.reduce((acc, s) => acc + (Number(s.latency) || 18), 0) / total)
+          : 0;
+
+      animateNumber("metric-total", total, 0);
+      animateNumber("metric-online", online, 0);
+      animateNumber("metric-pinned", pinned, 0);
+      animateNumber("metric-latency", avgLatency, 0);
+    }
+
+    function statusClass(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "online") return "online";
+      if (s === "staging") return "staging";
+      return "local";
+    }
+
+    /* ==========================================================================
+       RENDER DIRECTORY (GRID OR COMPACT LIST)
+       ========================================================================== */
+    function render() {
+      renderShelf();
+      updateSidebarCounts();
+      renderPinnedDock();
+      const filtered = getFilteredSites();
+      updateMetrics(filtered);
+
+      const titleEl = document.getElementById("active-view-title");
+      const suffixes = [];
+      if (filterPinnedOnly) suffixes.push("Pinned");
+      if (filterOnlineOnly) suffixes.push("Live Online");
+      titleEl.textContent = suffixes.length
+        ? `${selectedDomain} · ${suffixes.join(" & ")}`
+        : selectedDomain;
+
+      const container = document.getElementById("directory-container");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-card">
+            <p style="margin: 0 0 6px; font-weight: 600; color: var(--ax-text-primary);">No matching routes in Pod v2</p>
+            <p style="margin: 0; font-size: 13px;">Clear your search query or register a new route.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (layoutMode === "list") {
+        container.innerHTML = `
+          <div class="sites-list">
+            ${filtered
+              .map(
+                (site) => `
+              <div class="list-row">
+                <button type="button" class="route-pill-btn" data-copy-url="${escapeHtml(site.url)}" title="Copy ${escapeHtml(site.url)}">
+                  <span>${escapeHtml(site.route)}</span>
+                  <span aria-hidden="true">⎘</span>
+                </button>
+                <strong style="font-size: 14px;">${escapeHtml(site.name)}</strong>
+                <span class="list-desc">${escapeHtml(site.summary)}</span>
+                <div class="list-status-wrap">
+                  <span class="status-badge ${statusClass(site.status)}">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>${escapeHtml(site.status)}</span>
+                  </span>
+                </div>
+                <div class="card-actions">
+                  <button
+                    type="button"
+                    class="card-action-btn ${site.pinned ? "pinned" : ""}"
+                    data-pin-id="${escapeHtml(site.id)}"
+                    aria-label="${site.pinned ? "Unpin" : "Pin"} ${escapeHtml(site.name)}"
+                    title="${site.pinned ? "Unpin" : "Pin"}"
+                  >★</button>
+                  <button
+                    type="button"
+                    class="card-action-btn"
+                    data-inspect-id="${escapeHtml(site.id)}"
+                  >Inspect</button>
+                  <a
+                    href="${escapeHtml(site.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-btn launch"
+                  >Open ↗</a>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="sites-grid">
+            ${filtered
+              .map(
+                (site) => `
+              <article class="site-card">
+                <div>
+                  <div class="card-top">
+                    <div>
+                      <div class="route-row mono">
+                        <button
+                          type="button"
+                          class="route-pill-btn"
+                          data-copy-url="${escapeHtml(site.url)}"
+                          title="Copy entrypoint URL: ${escapeHtml(site.url)}"
+                        >
+                          <span>${escapeHtml(site.route)}</span>
+                          <span aria-hidden="true">⎘</span>
+                        </button>
+                        <span>·</span>
+                        <span>${escapeHtml(site.latency)}ms</span>
+                        <span>·</span>
+                        <span>${escapeHtml(site.deployTarget)}</span>
+                      </div>
+                      <h2 class="site-name">${escapeHtml(site.name)}</h2>
+                    </div>
+
+                    <span class="status-badge ${statusClass(site.status)}">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      <span>${escapeHtml(site.status)}</span>
+                    </span>
+                  </div>
+
+                  <p class="site-summary">${escapeHtml(site.summary)}</p>
+                </div>
+
+                <div class="card-bottom">
+                  <div class="tag-row">
+                    <span class="meta-chip">${escapeHtml(site.domain)}</span>
+                    <span class="meta-chip mono">${escapeHtml(site.stack)}</span>
+                  </div>
+
+                  <div class="card-actions">
+                    <button
+                      type="button"
+                      class="card-action-btn ${site.pinned ? "pinned" : ""}"
+                      data-pin-id="${escapeHtml(site.id)}"
+                      aria-label="${site.pinned ? "Unpin" : "Pin"} ${escapeHtml(site.name)}"
+                      title="${site.pinned ? "Unpin" : "Pin"}"
+                    >★</button>
+                    <button
+                      type="button"
+                      class="card-action-btn"
+                      data-copy-url="${escapeHtml(site.url)}"
+                      aria-label="Copy URL for ${escapeHtml(site.name)}"
+                      title="Copy URL"
+                    >Copy URL</button>
+                    <button
+                      type="button"
+                      class="card-action-btn"
+                      data-inspect-id="${escapeHtml(site.id)}"
+                    >Inspect</button>
+                    ${
+                      site.isCustom
+                        ? `<button type="button" class="card-action-btn" data-edit-id="${escapeHtml(site.id)}" aria-label="Edit ${escapeHtml(site.name)}">Edit</button>
+                           <button type="button" class="card-action-btn" data-delete-id="${escapeHtml(site.id)}" aria-label="Delete ${escapeHtml(site.name)}">✕</button>`
+                        : ""
+                    }
+                    <a
+                      href="${escapeHtml(site.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="card-action-btn launch"
+                    >Launch ↗</a>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      bindDirectoryActions();
+    }
+
+    function bindDirectoryActions() {
+      const container = document.getElementById("directory-container");
+
+      container.querySelectorAll("[data-copy-url]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-copy-url");
+          copyTextSafe(url, `Copied entrypoint URL ${url}`);
+        });
+      });
+
+      container.querySelectorAll("[data-pin-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const site = sites.find((s) => s.id === btn.dataset.pinId);
+          if (!site) return;
+          site.pinned = !site.pinned;
+          saveSites();
+          render();
+          announceStatus(`${site.pinned ? "Pinned" : "Unpinned"} ${site.name}.`);
+        });
+      });
+
+      container.querySelectorAll("[data-inspect-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const site = sites.find((s) => s.id === btn.dataset.inspectId);
+          if (site) openInspector(site);
+        });
+      });
+
+      container.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const site = sites.find((s) => s.id === btn.dataset.editId);
+          if (site) openSiteModal(site);
+        });
+      });
+
+      container.querySelectorAll("[data-delete-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.deleteId;
+          const target = sites.find((s) => s.id === id);
+          sites = sites.filter((s) => s.id !== id);
+          saveSites();
+          render();
+          if (target) announceStatus(`Deleted ${target.name} (${target.route}).`);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       ASTRYX THEMES, LAYOUT & CRAFT AUDIT
+       ========================================================================== */
+    const THEME_LABELS = {
+      neutral: "@astryxdesign/theme-neutral",
+      stone: "@astryxdesign/theme-stone",
+      matcha: "@astryxdesign/theme-matcha",
+      dark: "@astryxdesign/theme-dark"
+    };
+
+    function applyTheme(themeKey) {
+      currentTheme = THEME_LABELS[themeKey] ? themeKey : "neutral";
+      document.documentElement.setAttribute("data-ax-theme", currentTheme);
+      localStorage.setItem(THEME_KEY, currentTheme);
+
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.theme === currentTheme));
+      });
+
+      document.getElementById("active-token-breadcrumb").textContent =
+        `${THEME_LABELS[currentTheme]} · 44px HIG targets`;
+      document.getElementById("audit-token-chip").textContent =
+        `Theme: ${currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1)}`;
+
+      updateMetrics(getFilteredSites());
+    }
+
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.theme);
+        announceStatus(`Switched Astryx token set to ${THEME_LABELS[currentTheme]}.`);
+      });
+    });
+
+    function applyLayout(mode) {
+      layoutMode = mode === "list" ? "list" : "grid";
+      localStorage.setItem(LAYOUT_KEY, layoutMode);
+      document.querySelectorAll("[data-layout]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.layout === layoutMode));
+      });
+      render();
+    }
+
+    document.querySelectorAll("[data-layout]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLayout(btn.dataset.layout));
+    });
+
+    const craftAuditBtn = document.getElementById("craft-audit-btn");
+    craftAuditBtn.addEventListener("click", () => {
+      const isOn = document.documentElement.getAttribute("data-audit") === "on";
+      const next = isOn ? "off" : "on";
+      document.documentElement.setAttribute("data-audit", next);
+      craftAuditBtn.setAttribute("aria-pressed", String(next === "on"));
+      document.getElementById("audit-state-label").textContent = next.toUpperCase();
+      announceStatus(`Apple HIG + Astryx v2 Craft Audit ${next === "on" ? "enabled" : "disabled"}.`);
+    });
+
+    /* ==========================================================================
+       SIDEBAR & SEARCH
+       ========================================================================== */
+    const appSplit = document.getElementById("app-split");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const sidebarToggleBtn = document.getElementById("sidebar-toggle-btn");
+
+    sidebarToggleBtn.addEventListener("click", () => {
+      const isMobile = window.innerWidth <= 940;
+      if (isMobile) {
+        const open = sidebar.classList.toggle("mobile-open");
+        sidebarBackdrop.classList.toggle("open", open);
+        sidebarToggleBtn.setAttribute("aria-expanded", String(open));
+      } else {
+        const collapsed = appSplit.classList.toggle("sidebar-collapsed");
+        sidebarToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+      }
+    });
+
+    sidebarBackdrop.addEventListener("click", () => {
+      sidebar.classList.remove("mobile-open");
+      sidebarBackdrop.classList.remove("open");
+      sidebarToggleBtn.setAttribute("aria-expanded", "false");
+    });
+
+    document.querySelectorAll("[data-domain]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedDomain = btn.dataset.domain;
+        document.querySelectorAll("[data-domain]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        if (window.innerWidth <= 940) {
+          sidebar.classList.remove("mobile-open");
+          sidebarBackdrop.classList.remove("open");
+        }
+        render();
+      });
+    });
+
+    const filterPinnedBtn = document.getElementById("filter-pinned-btn");
+    filterPinnedBtn.addEventListener("click", () => {
+      filterPinnedOnly = !filterPinnedOnly;
+      filterPinnedBtn.setAttribute("aria-pressed", String(filterPinnedOnly));
+      render();
+    });
+
+    const filterOnlineBtn = document.getElementById("filter-online-btn");
+    filterOnlineBtn.addEventListener("click", () => {
+      filterOnlineOnly = !filterOnlineOnly;
+      filterOnlineBtn.setAttribute("aria-pressed", String(filterOnlineOnly));
+      render();
+    });
+
+    const searchInput = document.getElementById("quick-search-input");
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    /* ==========================================================================
+       STAGESHOW ROUTE INSPECTOR SHEET (WITH PREV / NEXT / ARROW KEYS)
+       ========================================================================== */
+    const inspectorBackdrop = document.getElementById("inspector-backdrop");
+    const stagePointer = document.getElementById("stage-pointer");
+    let pointerDemoTimer = null;
+
+    function openInspector(site) {
+      inspectedSiteId = site.id;
+      document.getElementById("inspector-route-crumb").textContent = `${site.route} · ${site.domain}`;
+      document.getElementById("inspector-title").textContent = site.name;
+      document.getElementById("inspector-launch-link").href = site.url;
+
+      document.getElementById("browser-address-text").textContent = site.url;
+      document.getElementById("stage-preview-domain").textContent = `pod.francesco.dev${site.route}`;
+      document.getElementById("stage-preview-name").textContent = site.name;
+      document.getElementById("stage-preview-deploy").textContent = site.deployTarget;
+
+      const httpPill = document.getElementById("browser-http-pill");
+      httpPill.textContent = `HTTP ${site.httpStatus || 200}`;
+      httpPill.style.color =
+        site.status === "Online" ? "var(--ax-status-online)" : "var(--ax-status-staging)";
+
+      const tiles = site.previewTiles || [
+        { title: site.name, sub: site.route },
+        { title: site.deployTarget, sub: site.stack }
+      ];
+
+      document.getElementById("stage-mock-grid").innerHTML = tiles
+        .map(
+          (tile, idx) => `
+          <div class="stage-mock-tile" data-stage-tile="${idx}">
+            <strong style="font-size: 13px; display: block;">${escapeHtml(tile.title)}</strong>
+            <span class="mono" style="color: var(--ax-text-secondary); font-size: 11px;">${escapeHtml(tile.sub)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("detail-domain-group").textContent = site.domain;
+      document.getElementById("detail-route-path").textContent = site.route;
+      document.getElementById("detail-full-url").textContent = site.url;
+      document.getElementById("detail-deploy-target").textContent = site.deployTarget;
+      document.getElementById("detail-stack").textContent = site.stack;
+      document.getElementById("detail-description").textContent = site.summary;
+
+      inspectorBackdrop.classList.add("open");
+
+      animateNumber("inspector-http-code", site.httpStatus || 200, 0, 340);
+      animateNumber("inspector-latency-val", site.latency || 16, 0, 420);
+      animateNumber("inspector-uptime-val", site.uptime || 99.9, 1, 460);
+
+      if (pointerDemoTimer) clearTimeout(pointerDemoTimer);
+      if (!isReducedMotion()) {
+        stagePointer.style.opacity = "1";
+        stagePointer.style.transform = "translate(24px, 24px)";
+        pointerDemoTimer = setTimeout(() => {
+          const stage = document.getElementById("browser-stage");
+          const firstTile = stage.querySelector('[data-stage-tile="0"]');
+          if (!firstTile) return;
+          const stageRect = stage.getBoundingClientRect();
+          const tileRect = firstTile.getBoundingClientRect();
+          const x = Math.max(16, tileRect.left - stageRect.left + tileRect.width * 0.55);
+          const y = Math.max(16, tileRect.top - stageRect.top + tileRect.height * 0.55);
+          stagePointer.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+          firstTile.classList.add("active-demo");
+        }, 130);
+      } else {
+        stagePointer.style.opacity = "0";
+      }
+    }
+
+    function stepInspector(delta) {
+      const list = getFilteredSites();
+      if (!list.length || !inspectedSiteId) return;
+      const currentIdx = list.findIndex((s) => s.id === inspectedSiteId);
+      const safeIdx = currentIdx === -1 ? 0 : currentIdx;
+      const nextIdx = (safeIdx + delta + list.length) % list.length;
+      openInspector(list[nextIdx]);
+    }
+
+    function closeInspector() {
+      inspectorBackdrop.classList.remove("open");
+      inspectedSiteId = null;
+      if (pointerDemoTimer) clearTimeout(pointerDemoTimer);
+    }
+
+    document.getElementById("inspector-prev-btn").addEventListener("click", () => stepInspector(-1));
+    document.getElementById("inspector-next-btn").addEventListener("click", () => stepInspector(1));
+    document.getElementById("inspector-close-btn").addEventListener("click", closeInspector);
+    inspectorBackdrop.addEventListener("click", (e) => {
+      if (e.target === inspectorBackdrop) closeInspector();
+    });
+
+    document.getElementById("inspector-copy-btn").addEventListener("click", () => {
+      const site = sites.find((s) => s.id === inspectedSiteId);
+      if (!site) return;
+      copyTextSafe(site.url, `Copied ${site.url} to clipboard.`);
+      const btn = document.getElementById("inspector-copy-btn");
+      btn.textContent = "Copied ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy URL";
+      }, 1400);
+    });
+
+    /* ==========================================================================
+       ADD / EDIT SITE MODAL SHEET
+       ========================================================================== */
+    const siteModalBackdrop = document.getElementById("site-modal-backdrop");
+    const siteModalForm = document.getElementById("site-modal-form");
+
+    function openSiteModal(existingSite = null) {
+      document.getElementById("site-modal-title").textContent = existingSite
+        ? `Edit ${existingSite.name}`
+        : "Register Website Route";
+      document.getElementById("edit-site-id").value = existingSite ? existingSite.id : "";
+      document.getElementById("form-site-name").value = existingSite ? existingSite.name : "";
+      document.getElementById("form-site-route").value = existingSite ? existingSite.route : "";
+      document.getElementById("form-site-url").value = existingSite ? existingSite.url : "";
+      document.getElementById("form-site-domain").value = existingSite
+        ? existingSite.domain
+        : "Engineering & DevTools";
+      document.getElementById("form-site-status").value = existingSite ? existingSite.status : "Online";
+      document.getElementById("form-site-stack").value = existingSite ? existingSite.stack : "";
+      document.getElementById("form-site-deploy").value = existingSite
+        ? existingSite.deployTarget
+        : "GitHub Pages";
+      document.getElementById("form-site-summary").value = existingSite ? existingSite.summary : "";
+
+      siteModalBackdrop.classList.add("open");
+      document.getElementById("form-site-name").focus();
+    }
+
+    function closeSiteModal() {
+      siteModalBackdrop.classList.remove("open");
+      siteModalForm.reset();
+    }
+
+    document.getElementById("open-add-modal-btn").addEventListener("click", () => openSiteModal(null));
+    document.getElementById("close-site-modal-btn").addEventListener("click", closeSiteModal);
+    document.getElementById("cancel-site-modal-btn").addEventListener("click", closeSiteModal);
+    siteModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === siteModalBackdrop) closeSiteModal();
+    });
+
+    siteModalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("edit-site-id").value.trim();
+      const name = document.getElementById("form-site-name").value.trim();
+      let route = document.getElementById("form-site-route").value.trim();
+      if (!route.startsWith("/")) route = `/${route}`;
+      const url = document.getElementById("form-site-url").value.trim();
+      const domain = document.getElementById("form-site-domain").value;
+      const status = document.getElementById("form-site-status").value;
+      const stack = document.getElementById("form-site-stack").value.trim();
+      const deployTarget = document.getElementById("form-site-deploy").value.trim();
+      const summary = document.getElementById("form-site-summary").value.trim();
+
+      if (editId) {
+        const idx = sites.findIndex((s) => s.id === editId);
+        if (idx !== -1) {
+          sites[idx] = {
+            ...sites[idx],
+            name,
+            route,
+            url,
+            domain,
+            status,
+            stack,
+            deployTarget,
+            summary,
+            previewTiles: [
+              { title: name, sub: route },
+              { title: deployTarget, sub: stack }
+            ]
+          };
+          announceStatus(`Updated route ${name} (${route}).`);
+        }
+      } else {
+        sites.unshift({
+          id: `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`,
+          name,
+          route,
+          url,
+          domain,
+          status,
+          pinned: true,
+          latency: status === "Local" ? 6 : 18,
+          httpStatus: 200,
+          uptime: 99.9,
+          deployTarget,
+          stack,
+          summary,
+          isCustom: true,
+          previewTiles: [
+            { title: name, sub: route },
+            { title: deployTarget, sub: stack }
+          ]
+        });
+        announceStatus(`Added ${name} (${route}) to Pod v2.`);
+      }
+
+      saveSites();
+      closeSiteModal();
+      render();
+    });
+
+    /* ==========================================================================
+       IMPORT / EXPORT POD.JSON
+       ========================================================================== */
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const json = JSON.stringify(sites, null, 2);
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pod.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      announceStatus(`Exported ${sites.length} routes to pod.json.`);
+    });
+
+    const importFileInput = document.getElementById("import-file-input");
+    document.getElementById("import-json-btn").addEventListener("click", () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array.");
+
+        const valid = parsed.filter((item) => item && item.name && item.url);
+        if (!valid.length) throw new Error("No valid site records found.");
+
+        sites = valid.map((item, idx) => ({
+          id: item.id || `site-${idx}-${Date.now().toString(36)}`,
+          name: String(item.name),
+          route: String(item.route || `/${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`),
+          url: String(item.url),
+          domain: item.domain || "Engineering & DevTools",
+          status: item.status || "Online",
+          pinned: Boolean(item.pinned),
+          latency: Number(item.latency) || 18,
+          httpStatus: Number(item.httpStatus) || 200,
+          uptime: Number(item.uptime) || 99.9,
+          deployTarget: String(item.deployTarget || "GitHub Pages"),
+          stack: String(item.stack || "Web"),
+          summary: String(item.summary || "Imported route."),
+          isCustom: item.isCustom !== false,
+          previewTiles: item.previewTiles || [
+            { title: String(item.name), sub: String(item.route || "/") },
+            { title: String(item.deployTarget || "GitHub Pages"), sub: String(item.stack || "Web") }
+          ]
+        }));
+
+        saveSites();
+        render();
+        announceStatus(`Imported ${sites.length} routes from ${file.name}.`);
+      } catch (err) {
+        announceStatus(`Import error: ${err instanceof Error ? err.message : "Invalid JSON"}`);
+      } finally {
+        importFileInput.value = "";
+      }
+    });
+
+    /* ==========================================================================
+       KEYBOARD NAVIGATION (Cmd/Ctrl+K, '/', ArrowLeft/ArrowRight in Sheet, Esc)
+       ========================================================================== */
+    document.addEventListener("keydown", (e) => {
+      const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+      const isInspectorOpen = inspectorBackdrop.classList.contains("open");
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+        return;
+      }
+
+      if (isInspectorOpen && !isTyping) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepInspector(-1);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepInspector(1);
+          return;
+        }
+      }
+
+      if (e.key === "Escape") {
+        if (siteModalBackdrop.classList.contains("open")) {
+          closeSiteModal();
+          return;
+        }
+        if (isInspectorOpen) {
+          closeInspector();
+          return;
+        }
+        if (sidebar.classList.contains("mobile-open")) {
+          sidebar.classList.remove("mobile-open");
+          sidebarBackdrop.classList.remove("open");
+          return;
+        }
+        if (document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = "";
+          searchQuery = "";
+          render();
+        }
+        return;
+      }
+
+      if (!isTyping && e.key === "/") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    /* ==========================================================================
+       SKILLS VAULT SHELF
+       ========================================================================== */
+    const VAULT_REPOS = {
+      a: "Shubhamsaboo/awesome-llm-apps", s: "petergyang/no-ai-slop", p: "JohnnyVizz/claude-kit",
+      c: "karanb192/cache-tax", r: "BayramAnnakov/claude-reflect", v: "local/vault-github-sync",
+      i: "pbakaus/impeccable", u: "heydamir/unslop", x: "meta/astryx",
+      g: "greensock/gsap-skills", b: "benjitaylor/skills"
+    };
+    const VAULT_CATEGORIES = [
+      ["Backend", "#8FB0FF", "awesome-llm-apps:a github-mcp-agent:a agentic-rag-with-reasoning:a release-radar-agent:a toonify-token-optimization:a dependency-doctor:a"],
+      ["Claude mods", "#FF9466", "project-graveyard:a thinking-out-loud:a first-reader:a scope-creep-detector:a commit-archaeologist:a advisor-orchestrator-worker:a self-improving-agent-skills:a open-capture:a no-ai-slop:s savvy-progress:p cache-tax:c claude-reflect:r vault-github-sync:v"],
+      ["Frontend/UI", "#E8E2D4", "mcp-apps-builder:a needle:a ripple:a take-back-your-tv:a ux-designer:a impeccable:i unslop:u astryx:x"],
+      ["Animation", "#C6EF5A", "excaliflow:a gsap-skills:g stageshow:b"]
+    ];
+    const VAULT_HEIGHTS = [286, 252, 302, 268, 236, 294];
+    const VAULT_SKILLS = VAULT_CATEGORIES.flatMap(([category, color, list]) =>
+      list.split(" ").map((entry) => {
+        const [name, key] = entry.split(":");
+        return { name, category, color, repo: VAULT_REPOS[key], local: key === "v" };
+      })
+    );
+    VAULT_SKILLS.forEach((skill, i) => { skill.height = VAULT_HEIGHTS[i % VAULT_HEIGHTS.length]; });
+
+    let vaultCategory = "All";
+
+    function renderShelf() {
+      const shelf = document.getElementById("vault-shelf");
+      shelf.hidden = !["All Websites", "AI & Agents"].includes(selectedDomain);
+
+      const q = searchQuery.trim().toLowerCase();
+      const visible = VAULT_SKILLS.filter((s) =>
+        (vaultCategory === "All" || s.category === vaultCategory) &&
+        `${s.name} ${s.repo} ${s.category}`.toLowerCase().includes(q)
+      );
+
+      document.getElementById("vault-count").textContent = `${visible.length} of ${VAULT_SKILLS.length} skills`;
+      document.getElementById("vault-caption").textContent = visible.length
+        ? "Hover or focus a spine for details. Click to open it on GitHub."
+        : "No skills match this search.";
+
+      document.getElementById("vault-books").innerHTML = visible
+        .map((s) => {
+          const label = `${s.name} · ${s.category} · ${s.repo}${s.local ? " (local only)" : ""}`;
+          const link = s.local ? 'tabindex="0"' : `href="https://github.com/${escapeHtml(s.repo)}" target="_blank" rel="noopener noreferrer"`;
+          return `<a class="vault-spine" ${link} data-label="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" style="height:${s.height}px;background:${s.color}"><span>${escapeHtml(s.name)}</span></a>`;
+        })
+        .join("");
+    }
+
+    ["mouseover", "focusin"].forEach((type) => {
+      document.getElementById("vault-books").addEventListener(type, (e) => {
+        const spine = e.target.closest(".vault-spine");
+        if (spine) document.getElementById("vault-caption").textContent = spine.dataset.label;
+      });
+    });
+
+    (function buildVaultLegend() {
+      const legend = document.getElementById("vault-legend");
+      const items = [["All", null], ...VAULT_CATEGORIES.map(([name, color]) => [name, color])];
+      legend.innerHTML = items
+        .map(([name, color]) => {
+          const count = color ? VAULT_SKILLS.filter((s) => s.category === name).length : VAULT_SKILLS.length;
+          const swatch = color ? `<span class="vault-swatch" style="background:${color}" aria-hidden="true"></span>` : "";
+          return `<button type="button" data-vault-cat="${name}" aria-pressed="${name === "All"}">${swatch}<span>${name} · ${count}</span></button>`;
+        })
+        .join("");
+      legend.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-vault-cat]");
+        if (!btn) return;
+        vaultCategory = btn.dataset.vaultCat;
+        legend.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderShelf();
+      });
+    })();
+
+    /* ==========================================================================
+       INITIALIZE APP
+       ========================================================================== */
+    applyTheme(currentTheme);
+    applyLayout(layoutMode);
+  </script>
+</body>
+</html>
